@@ -10,23 +10,19 @@ export const cakeBlockerOptions: Blocker[] = [
   {
     description: '`/companies/*` 公司頁下方職缺、 `/companies/*/jobs` 公司頁職缺頁籤',
     exampleUrl: 'https://www.cake.me/companies/Google',
-    itemsSelector: `
-      [class*="CompanyJobItemView-module-scss-module__"][class*="__container"]
-    `,
-    jobTitleStrategy: '[class*="CompanyJobItemView-module-scss-module__"][class*="__title"]',
+    itemsSelector: '._7qDXLG_container',
+    jobTitleStrategy: '[class*="_leftColumnMain"] [class*="_title"] a[href*="/jobs/"]',
     companyNameStrategy: {
       selectorTarget: 'document',
-      selector: `
-        h1[class*="CompanyHeader-module-scss-module__"][class*="__companyName"]
-      `,
+      selector: 'h1[class*="_companyName"]',
       textType: 'textContent',
     },
   },
   {
     description: '`/companies/*` 公司頁底部「看過這間公司的求職者也看了」',
     exampleUrl: 'https://www.cake.me/companies/Google',
-    itemsSelector: '[class*="SimilarPagesListItem-module-scss-module__"][class*="__container"]',
-    companyNameStrategy: 'h3',
+    itemsSelector: '.KjwLza_container',
+    companyNameStrategy: '[class*="_name"] h3',
     activatorPosition: {
       position: 'top-right',
       offset: [-8, -8],
@@ -34,11 +30,11 @@ export const cakeBlockerOptions: Blocker[] = [
   },
   {
     description: '`/companies/*/jobs/*` 職缺頁底部公司介紹職缺列表',
-    itemsSelector: '[class*="JobItem-module-scss-module__"][class*="__container"]',
-    jobTitleStrategy: '[class*="JobItem-module-scss-module__"][class*="__title"] a',
+    itemsSelector: '.pS5acq_container',
+    jobTitleStrategy: '[class*="_title"] > a[href*="/jobs/"]',
     companyNameStrategy: {
       selectorTarget: 'document',
-      selector: '[class*="JobDescriptionLeftColumn-module-scss-module__"][class*="__companyInfo"]',
+      selector: '[class*="_companyInfo"] a[class*="_name"] h2',
       textType: 'textContent',
     },
     activatorPosition: {
@@ -49,16 +45,16 @@ export const cakeBlockerOptions: Blocker[] = [
   {
     description: '`/jobs` 職缺列表',
     exampleUrl: 'https://www.cake.me/jobs',
-    itemsSelector: '[class*="JobSearchItem-module-scss-module__"][class*="__container"]',
-    jobTitleStrategy: '[class*="JobSearchItem-module-scss-module__"][class*="__jobTitle"]',
-    companyNameStrategy: '[class*="JobSearchItem-module-scss-module__"][class*="__companyName"]',
+    itemsSelector: '._szW4W_container',
+    jobTitleStrategy: 'a[class*="_jobTitle"]',
+    companyNameStrategy: 'a[class*="_companyName"]',
   },
   {
     description: '`/campaigns` Campaigns 職缺列表',
-    exampleUrl: 'https://www.cake.me/campaigns/Summer-Tech-Career-Fair',
-    itemsSelector: '[class*="CampaignJobSearchItem-module-scss-module__"][class*="__wrapper"]',
-    jobTitleStrategy: '[class*="CampaignJobSearchItem-module-scss-module__"][class*="__jobTitle"]',
-    companyNameStrategy: '[class*="CampaignJobSearchItem-module-scss-module__"][class*="__companyName"]',
+    exampleUrl: 'https://www.cake.me/campaigns/Summer-Tech-Career-Fair/jobs',
+    itemsSelector: 'div.shadow-normal:has(a[href*="/companies/"][href*="/jobs/"])',
+    jobTitleStrategy: 'a.text-h3[href*="/companies/"][href*="/jobs/"]',
+    companyNameStrategy: 'a.text-h4[href*="/companies/"]:not([href*="/jobs/"])',
   },
   {
     description: '`/campaigns` Campaigns 左側精選企業',
