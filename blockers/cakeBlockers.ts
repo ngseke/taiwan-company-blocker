@@ -25,7 +25,7 @@ export const cakeBlockerOptions: Blocker[] = [
     companyNameStrategy: '[class*="_name"] h3',
     activatorPosition: {
       position: 'top-right',
-      offset: [-8, -8],
+      offset: [80, 16],
     },
   },
   {
@@ -48,6 +48,7 @@ export const cakeBlockerOptions: Blocker[] = [
     itemsSelector: '._szW4W_container',
     jobTitleStrategy: 'a[class*="_jobTitle"]',
     companyNameStrategy: 'a[class*="_companyName"]',
+    activatorPosition: 'bottom-right',
   },
   {
     description: '`/campaigns` Campaigns 職缺列表',
