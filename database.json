@@ -220,8 +220,8 @@
         "activatorPosition": {
           "position": "top-right",
           "offset": [
-            -8,
-            -8
+            80,
+            16
           ]
         }
       },
@@ -247,7 +247,8 @@
         "exampleUrl": "https://www.cake.me/jobs",
         "itemsSelector": "._szW4W_container",
         "jobTitleStrategy": "a[class*=\"_jobTitle\"]",
-        "companyNameStrategy": "a[class*=\"_companyName\"]"
+        "companyNameStrategy": "a[class*=\"_companyName\"]",
+        "activatorPosition": "bottom-right"
       },
       {
         "description": "`/campaigns` Campaigns 職缺列表",
